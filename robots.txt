@@ -1,0 +1,4 @@
+# PREVIEW ONLY — darbak-stir-design must not be indexed or compete with darbak.site.
+# On swap day, replace this file with the live robots.txt (see SWAP.md).
+User-agent: *
+Disallow: /

@@ -1,0 +1,218 @@
+/* Darbak — new design layer (preview project darbak-stir-design)
+   Design only: layout, type shape/weight/spacing, cards, shadows, motion.
+   No text, titles, or content are changed by this file.
+   Original base colours kept: navy #2c3e50 / #34495e, beige #b89b7f,
+   gold #c9a227, brown #7a5c3e, ink #1c2733, white background, light only.
+   One brand idea: the golden «الدرب» route line linking the cities.
+   Method: Stir (trade -> one idea -> sections -> real photos -> self-check),
+   strengthened with ideas studied from open GitHub design skills
+   (taste-skill anti-slop dials, UI/UX Pro Max tokens + pre-delivery
+   checklist, Anthropic frontend-design grounding) — principles only,
+   no copied code, no external libraries, no new fonts.
+   Calibration for a trust-first transport service:
+   variance 5/10, motion 4/10, density 4/10 (airy, calm, premium).
+   Load AFTER css/style.css so it refines, never replaces, the base system. */
+
+:root{
+  --navy:#2c3e50; --navy-2:#34495e; --navy-deep:#223140; --ink:#1c2733;
+  --beige:#b89b7f; --gold:#c9a227; --gold-soft:#e8c96a; --brown:#7a5c3e;
+  --paper:#ffffff; --sand:#f8f5f1; --line:#e6ebef; --wa-green:#128c43;
+  --radius-outer:22px; --pad-card:18px; --border-w:1px;
+  --radius-inner:max(0px,calc(var(--radius-outer) - var(--pad-card) - var(--border-w)));
+  --shadow-tint:28 39 51; /* deep shade of the navy ground, never pure black */
+  --shadow-card:
+    0 0 0 1px rgb(var(--shadow-tint)/.06),
+    0 1px 2px rgb(var(--shadow-tint)/.08),
+    0 16px 32px -12px rgb(var(--shadow-tint)/.18);
+  --shadow-raised:
+    0 0 0 1px rgb(var(--shadow-tint)/.08),
+    0 2px 4px rgb(var(--shadow-tint)/.10),
+    0 24px 48px -16px rgb(var(--shadow-tint)/.24);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+html{color-scheme:light;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);
+  font-family:"Almarai","Almarai Fallback",Tahoma,Arial,system-ui,sans-serif;
+  font-size:16.5px;line-height:1.85;letter-spacing:0;text-wrap:pretty}
+::selection{background:#f5e6b8;color:var(--ink)}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--gold-soft);outline-offset:2px;border-radius:8px}
+
+/* ── Type shape: weight, size, spacing (words untouched) ── */
+h1,h2,h3,.sec-head h2{font-weight:800;color:var(--navy);
+  line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(1.95rem,5vw,3.25rem)}
+h2{font-size:clamp(1.5rem,3.2vw,2.2rem)}
+h3{font-size:clamp(1.08rem,2vw,1.3rem);line-height:1.55}
+p,li{line-height:1.95;text-wrap:pretty}
+.lead{font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.9}
+small,.c-tag{letter-spacing:.02em}
+.stat b,.route .arr,td,th,.dist{font-variant-numeric:tabular-nums}
+
+/* ── Sections: hierarchy and the golden route line ── */
+.sec{padding-block:clamp(44px,7vw,84px)}
+.sec-alt{background:linear-gradient(180deg,var(--sand),#fff)}
+.sec-head{max-width:760px;margin-inline:auto;text-align:center;
+  margin-bottom:clamp(26px,4vw,44px)}
+.sec-head .line{width:72px;height:3px;margin:14px auto 0;border-radius:99px;
+  background:linear-gradient(90deg,var(--beige),var(--gold),var(--gold-soft));
+  background:linear-gradient(90deg in oklch,var(--beige),var(--gold-soft))}
+
+/* ── Hero / page hero: original dark navy ground, refined ── */
+.hero,.page-hero{color:#fff;
+  background:linear-gradient(180deg,var(--navy-2),var(--navy-deep));
+  background:linear-gradient(180deg in oklch,var(--navy-2),var(--navy-deep))}
+.hero h1,.page-hero h1,.hero .page-title,.page-hero .page-title{color:#fff}
+.hero h1 em,.page-hero h1 em{font-style:normal;color:var(--gold-soft)}
+.hero .lead,.page-hero .lead{color:#e6ebef}
+.hero .cities{color:var(--gold-soft)}
+.hero-poster{border-bottom:0}
+.hero-poster img,.hero img{width:100%;height:auto;object-fit:contain;display:block}
+.badge{display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgb(232 201 106/.55);background:rgb(201 162 39/.16);
+  color:#f5e6b8;border-radius:99px;padding:6px 16px;font-weight:700}
+.crumbs{color:#c9d2da}
+.crumbs a{color:var(--gold-soft)}
+
+/* ── Cards: layered tinted shadows, nested corners, equal edges ── */
+.card,.car,.why,.svc,.stat,.hotel-card,.article-card,.step{
+  background:#fff;border:0;border-radius:var(--radius-outer);
+  box-shadow:var(--shadow-card)}
+.card img,.car .photo img,.photo img,.hotel-photo img{
+  border-radius:var(--radius-inner);width:100%;height:auto;object-fit:contain}
+@media (hover:hover){
+  .card,.route,.car,.why,.svc,.hotel-card,.article-card{
+    transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+  .card:hover,.car:hover,.why:hover,.svc:hover,
+  .hotel-card:hover,.article-card:hover{
+    transform:translateY(-4px);box-shadow:var(--shadow-raised)}
+  .route:hover{transform:translateY(-4px)}
+}
+.icon-box,.trust-ic,.tb-ic{display:grid;place-items:center;border-radius:16px;
+  background:linear-gradient(160deg,var(--sand),#eee0cd);color:var(--brown)}
+.icon-box svg,.trust-ic svg{width:24px;height:24px}
+
+/* Route cards keep their navy material; the «الدرب» line runs over them */
+.route{position:relative;overflow:hidden;border:0;border-radius:var(--radius-outer);
+  background:linear-gradient(165deg,var(--navy-2),var(--navy-deep));
+  color:#fff;box-shadow:var(--shadow-card)}
+.route::before{content:"";position:absolute;inset-inline:18px;top:0;height:3px;
+  background:repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 18px);
+  opacity:.9}
+.route h3{color:#fff}
+.route p{color:#d7dee6}
+.route .r-top{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff}
+.route .arr{color:var(--gold-soft);font-weight:800}
+.route .icon-box{background:rgb(201 162 39/.18);color:var(--gold-soft)}
+.r-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.route .r-book{background:var(--gold);color:var(--ink)}
+.route .r-wa{background:transparent;color:#fff;
+  box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.45)}
+
+/* Fleet / hotels: photo fully visible, quiet tags, aligned actions */
+.car .c-tag,.city-tag{color:var(--brown);font-weight:700}
+.car .c-body{padding-top:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.filters button{border:1px solid var(--line);background:#fff;color:var(--navy);
+  border-radius:99px;padding:8px 18px;min-height:44px;
+  font:inherit;font-weight:700;cursor:pointer}
+.filters button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* ── Buttons: action words already in the text; shape + touch target ── */
+.btn,.r-book,.r-wa,.book-link{display:inline-flex;align-items:center;
+  justify-content:center;gap:8px;border-radius:99px;padding:12px 26px;
+  min-height:48px;font-weight:800;line-height:1.45;text-decoration:none;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn-navy{background:var(--navy);color:#fff;box-shadow:var(--shadow-card)}
+.btn-beige{background:var(--beige);color:#fff}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-wa{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px var(--line)}
+.hero .btn-wa{background:var(--wa-green);color:#fff;box-shadow:none}
+@media (hover:hover){
+  .btn:hover,.r-book:hover{transform:translateY(-2px);box-shadow:var(--shadow-raised)}
+}
+
+/* ── Header / topbar / drawer / footer / bars ── */
+.topbar{background:var(--ink);color:#e8edf1;font-size:.9rem}
+.topbar a{color:#fff}
+header.site{box-shadow:0 1px 0 var(--line),0 12px 28px -20px rgb(var(--shadow-tint)/.35)}
+header.site nav a{font-size:.95rem;font-weight:700;white-space:nowrap}
+.logo span{white-space:nowrap}
+@media (min-width:901px){
+  header.site .wrap{max-width:1260px;gap:10px}
+  header.site nav.main{display:flex;flex-wrap:nowrap;gap:2px}
+  header.site nav a{font-size:.92rem;padding-inline:8px}
+  header.site .btn-book{padding-inline:20px;white-space:nowrap}
+}
+.logo-img{width:56px;height:56px;border-radius:50%;object-fit:cover;
+  background:#fff;border:2px solid var(--beige);flex:none}
+@media (max-width:640px){.logo-img{width:48px;height:48px}}
+.drawer{background:#fff;box-shadow:var(--shadow-raised)}
+.drawer a{font-weight:700;color:var(--navy)}
+.lang-btn{border:1px solid var(--line);background:#fff;border-radius:99px;
+  padding:6px 16px;min-height:44px;font:inherit;font-weight:800;
+  color:var(--navy);cursor:pointer}
+.trustbar{background:var(--sand);border-block:1px solid #eee0cd}
+.trust-item{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy)}
+footer,.bottom{background:var(--ink);color:#c9d2da}
+footer a{color:#fff}
+.mobilebar{background:#fff;
+  box-shadow:0 -1px 0 var(--line),0 -12px 28px -18px rgb(var(--shadow-tint)/.35)}
+/* Floating WhatsApp: right side always, icon centred in its circle */
+.wa-float{position:fixed;right:18px;left:auto;bottom:92px;z-index:70;
+  width:60px;height:60px;border-radius:50%;background:var(--wa-green);
+  border:3px solid #fff;display:grid;place-items:center;padding:0;
+  box-shadow:0 10px 28px rgb(18 140 67/.45),0 4px 14px rgb(var(--shadow-tint)/.28)}
+.wa-float svg{width:30px;height:30px;display:block;fill:#fff;color:#fff}
+@media (min-width:901px){.wa-float{bottom:28px}}
+
+/* ── FAQ: plain rows, one rule (behaviour in main.js) ── */
+.faq details,.faq .qa{border:0;border-bottom:1px solid var(--line);
+  border-radius:0;box-shadow:none;background:transparent;padding-block:6px}
+.faq summary,.faq button{font-weight:800;color:var(--navy);cursor:pointer;
+  padding-block:16px;text-wrap:balance;min-height:48px}
+
+/* ── Forms (booking/contact): labels, clear fields, no checkbox stretch ── */
+label{font-weight:700;color:var(--navy)}
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),
+select,textarea{font:inherit;color:var(--ink);background:#fff;
+  border:1px solid #d7dee6;border-radius:14px;padding:12px 16px;
+  min-height:50px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);
+  outline:3px solid rgb(201 162 39/.18);outline-offset:0}
+input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:var(--navy)}
+
+/* ── Articles: readable measure, calm rhythm ── */
+.article{max-width:74ch;margin-inline:auto}
+.article p{line-height:2}
+.article h2,.article h3{margin-top:1.6em}
+.toc{border-radius:var(--radius-outer);box-shadow:var(--shadow-card);background:var(--sand)}
+table{font-variant-numeric:tabular-nums}
+th{background:var(--sand);color:var(--navy)}
+
+/* ── Grids: routes 1-per-row on phones, other boxes 2-per-row ── */
+.grid-routes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-fleet,.grid-why,.grid-svc,.hotels-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:900px){
+  .grid-routes,.grid-fleet,.grid-why,.grid-svc,.hotels-grid{
+    grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .grid-routes{grid-template-columns:1fr}              /* route rectangles, never cut */
+  .grid-fleet,.grid-why,.grid-svc,.hotels-grid{
+    grid-template-columns:repeat(2,1fr);gap:12px}
+  .sec{padding-block:40px}
+  body{font-size:16px}
+}
+
+/* ── Scroll arrival (JS adds .in; content readable without JS) ── */
+.reveal{opacity:0;transform:translateY(24px)}
+.reveal.in{opacity:1;transform:none;
+  transition:opacity .6s var(--ease),transform .6s var(--ease)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+@media print{.wa-float,.mobilebar,.topbar{display:none!important}}
