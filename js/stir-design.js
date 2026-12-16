@@ -2,6 +2,36 @@
    scroll into view, title first. Changes no text and no behaviour of the
    existing js/i18n.js + js/main.js (load this file after them).
    Everything stays readable with JS off or reduced motion on. */
+/* «الدرب» snake strip: presentation only. Splits the existing .cities
+   line into stations on a winding gold route — same words, nothing added
+   or removed. Re-renders when the EN toggle flips html lang. */
+(function () {
+  "use strict";
+  var EN = {"جدة":"Jeddah","مكة":"Makkah","المدينة":"Madinah","الطائف":"Taif",
+    "الرياض":"Riyadh","الدمام":"Dammam","أبها":"Abha","ينبع":"Yanbu",
+    "المطارات":"Airports","جميع أنحاء المملكة":"All Saudi Arabia"};
+  function render() {
+    document.querySelectorAll(".cities").forEach(function (el) {
+      if (!el.dataset.cities) {
+        el.dataset.cities = el.textContent.split("•").map(function (t) {
+          return t.trim(); }).filter(Boolean).join("|");
+      }
+      var en = document.documentElement.lang === "en";
+      var names = el.dataset.cities.split("|");
+      el.classList.add("snake");
+      el.setAttribute("aria-label", names.join("، "));
+      el.innerHTML = '<span class="turn" aria-hidden="true"></span>' +
+        names.map(function (n, i) {
+          return '<span class="st" data-i="' + i + '"><i aria-hidden="true"></i><b>' +
+            (en && EN[n] ? EN[n] : n) + "</b></span>";
+        }).join("");
+    });
+  }
+  render();
+  new MutationObserver(render).observe(document.documentElement,
+    { attributes: true, attributeFilter: ["lang"] });
+})();
+
 (function () {
   "use strict";
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

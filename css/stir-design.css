@@ -216,3 +216,43 @@ th{background:var(--sand);color:var(--navy)}
   html{scroll-behavior:auto}
 }
 @media print{.wa-float,.mobilebar,.topbar{display:none!important}}
+
+/* ── «الدرب» snake route strip: every city, clear on phone/iPad/desktop.
+   JS turns the existing .cities line into stations (same words, design
+   only). Phone/iPad: two winding rows (5 + 5, second row reversed like a
+   snake). Desktop: one row, stations alternating up/down on the line. ── */
+.cities.snake{position:relative;display:grid;grid-template-columns:repeat(5,1fr);
+  gap:26px 4px;margin:22px auto 6px;padding:6px 2px;max-width:760px}
+.cities.snake .st{position:relative;display:flex;flex-direction:column;
+  align-items:center;gap:7px;text-align:center;z-index:1}
+.cities.snake .st i{width:15px;height:15px;border-radius:50%;flex:none;
+  border:3.5px solid var(--gold);background:var(--navy,#2c3e50);
+  box-shadow:0 0 0 4px rgb(201 162 39/.18)}
+.cities.snake .st b{font-size:14.5px;min-height:2.6em;font-weight:800;color:#fff;line-height:1.35}
+.cities.snake::before,.cities.snake::after{content:"";position:absolute;
+  inset-inline:9%;height:0;border-top:3px dashed rgb(201 162 39/.85);z-index:0}
+.cities.snake::before{top:13px}
+.cities.snake::after{bottom:calc(50% - 40px)}
+.cities.snake .st[data-i="5"]{grid-column:5;grid-row:2}.cities.snake .st[data-i="6"]{grid-column:4;grid-row:2}
+.cities.snake .st[data-i="7"]{grid-column:3;grid-row:2}.cities.snake .st[data-i="8"]{grid-column:2;grid-row:2}
+.cities.snake .st[data-i="9"]{grid-column:1;grid-row:2}
+.cities.snake .turn{position:absolute;inset-inline-end:calc(10% - 22px);top:13px;
+  width:44px;height:calc(50% + 14px);border:3px dashed rgb(201 162 39/.85);
+  border-inline-start:0;border-radius:0 999px 999px 0;z-index:0}
+[dir="ltr"] .cities.snake .turn{border-radius:999px 0 0 999px}
+@media (min-width:641px){
+  .cities.snake{gap:30px 8px;max-width:860px}
+  .cities.snake .st b{font-size:17px}
+  .cities.snake .st i{width:17px;height:17px}
+}
+@media (min-width:1024px){
+  .cities.snake{grid-template-columns:repeat(10,1fr);max-width:1080px;
+    gap:0 2px;padding:26px 2px 6px}
+  .cities.snake::before{top:50%;inset-inline:4%}
+  .cities.snake::after{display:none}
+  .cities.snake .turn{display:none}
+  .cities.snake .st[data-i]{grid-column:auto;grid-row:auto}
+  .cities.snake .st[data-i="0"],.cities.snake .st[data-i="2"],.cities.snake .st[data-i="4"],.cities.snake .st[data-i="6"],.cities.snake .st[data-i="8"]{transform:translateY(-17px)}
+  .cities.snake .st[data-i="1"],.cities.snake .st[data-i="3"],.cities.snake .st[data-i="5"],.cities.snake .st[data-i="7"],.cities.snake .st[data-i="9"]{transform:translateY(17px)}
+  .cities.snake .st b{font-size:16.5px}
+}
