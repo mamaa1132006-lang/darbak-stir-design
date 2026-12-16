@@ -59,3 +59,23 @@
     io.observe(el);
   });
 })();
+
+/* Golden route progress: a dashed «الدرب» line fills as you scroll.
+   Decoration only (aria-hidden), no text, no behaviour change. */
+(function () {
+  "use strict";
+  var bar = document.createElement("div");
+  bar.id = "darb-route-progress";
+  bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  var ticking = false;
+  function update() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (max > 0 ? Math.min(100, (scrollY / max) * 100) : 0) + "%";
+    ticking = false;
+  }
+  addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+})();
