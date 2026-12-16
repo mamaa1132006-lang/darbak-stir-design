@@ -13,6 +13,8 @@
 
 /* ── 1) ثوابت وأدوات ── */
 var WA_NUMBER = "966546301944";
+/* Site root prefix: "/" on darbak.site, "/darbak-stir-design/" on the GitHub Pages preview. */
+var SITE_ROOT = (function(){ try { return new URL("../", document.currentScript.src).pathname; } catch(e){ return "/"; } })();
 function waLink(msg){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg); }
 var WA_ICON = '<svg viewBox="0 0 24 24" width="17" height="17" style="fill:currentColor;vertical-align:-3px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.3.8-1.7 1.6-2.4 1.6-.6.1-1.4.2-4.6-1-3.9-1.6-6.4-5.5-6.6-5.8-.2-.3-1.6-2.1-1.6-4s.9-2.8 1.3-3.2c.4-.4.8-.5 1-.5h.8c.2 0 .6-.1.9.7l1.3 3.1c.1.3.1.6-.1.9l-.6.9-.6.6c.7 1.2 1.6 2 2.7 2.6l.9-.9c.3-.3.6-.2.9-.1l3 1.5c.3.2.5.3.6.5 0 .1 0 .7-.4 1.3z"/></svg>';
 var ICONS = {
@@ -38,15 +40,15 @@ var ROUTES = [
 ];
 
 var ROUTE_PAGES = {
-  "من مطار جدة إلى مكة والعكس": "/jeddah-to-makkah/",
-  "من جدة إلى مكة والعكس": "/jeddah-to-makkah/",
-  "من مطار الطائف إلى مكة والعكس": "/taif-airport-transfer/",
-  "من الطائف إلى مكة والعكس": "/taif-airport-transfer/",
-  "من مطار الرياض إلى مكة والعكس": "/riyadh-transport/",
-  "من الرياض إلى مكة والعكس": "/riyadh-transport/",
-  "من الدمام إلى الرياض والعكس": "/dammam-transport/",
-  "من أبها إلى مكة والعكس": "/abha-transport/",
-  "من ينبع إلى المدينة والعكس": "/yanbu-transport/"
+  "من مطار جدة إلى مكة والعكس": SITE_ROOT+"jeddah-to-makkah/",
+  "من جدة إلى مكة والعكس": SITE_ROOT+"jeddah-to-makkah/",
+  "من مطار الطائف إلى مكة والعكس": SITE_ROOT+"taif-airport-transfer/",
+  "من الطائف إلى مكة والعكس": SITE_ROOT+"taif-airport-transfer/",
+  "من مطار الرياض إلى مكة والعكس": SITE_ROOT+"riyadh-transport/",
+  "من الرياض إلى مكة والعكس": SITE_ROOT+"riyadh-transport/",
+  "من الدمام إلى الرياض والعكس": SITE_ROOT+"dammam-transport/",
+  "من أبها إلى مكة والعكس": SITE_ROOT+"abha-transport/",
+  "من ينبع إلى المدينة والعكس": SITE_ROOT+"yanbu-transport/"
 };
 
 function routeLabel(ar){
@@ -73,7 +75,7 @@ var FLEET = [
 function carSrcset(img){
   var stem = img.replace(/^.*\//, "").replace(/\.jpg$/, "");
   var top = (stem === "hiace") ? "1080" : "1280";
-  return "/assets/" + stem + "-640.webp 640w, /assets/" + stem + "-960.webp 960w, /assets/" + stem + "-" + top + ".webp " + top + "w";
+  return SITE_ROOT+"assets/" + stem + "-640.webp 640w, " + SITE_ROOT+"assets/" + stem + "-960.webp 960w, " + SITE_ROOT+"assets/" + stem + "-" + top + ".webp " + top + "w";
 }
 
 /* ── 3) عرض المحتوى ── */
@@ -83,7 +85,7 @@ if (document.getElementById("routesGrid")) document.getElementById("routesGrid")
     '<div class="r-top"><span class="icon-box">' + ic + '</span><h3>' + r + '</h3></div>' +
     '<p>سيارة VIP حديثة 2026 مع سائق محترف — السعر متفق عليه مسبقًا.</p>' +
     '<div class="r-actions">' +
-      '<a class="r-book" href="/booking.html?route=' + encodeURIComponent(r) + '">احجز الآن</a>' +
+      '<a class="r-book" href="' + SITE_ROOT + 'booking.html?route=' + encodeURIComponent(r) + '">احجز الآن</a>' +
     (ROUTE_PAGES[r] ? '<a class="r-book" href="' + ROUTE_PAGES[r] + '">تفاصيل المسار</a>' : '') +
       '<a class="r-wa" target="_blank" rel="noopener" href="' + waLink("مرحبًا، أرغب بحجز رحلة: " + r) + '">واتساب</a>' +
     '</div></article>';
@@ -94,7 +96,7 @@ if (document.getElementById("fleetGrid")) document.getElementById("fleetGrid").i
     '<div class="photo"><img src="' + c.img + '" srcset="' + carSrcset(c.img) + '" sizes="(max-width: 640px) calc(50vw - 23px), (max-width: 1180px) 33vw, 360px" width="1600" height="1142" alt="' + c.ar + ' 2026 — ' + c.desc + '" loading="lazy" decoding="async" /></div>' +
     '<div class="c-body"><span class="c-tag">' + c.tag + '</span>' +
     '<h3>' + c.name + '</h3><p>' + c.desc + ' · مع سائق محترف</p>' +
-    '<a class="book-link" href="/booking.html?car=' + encodeURIComponent(c.name) + '">احجز هذه السيارة ←</a>' +
+    '<a class="book-link" href="' + SITE_ROOT + 'booking.html?car=' + encodeURIComponent(c.name) + '">احجز هذه السيارة ←</a>' +
     '</div></article>';
 }).join("");
 
@@ -181,6 +183,7 @@ var firstRender   = true; /* أول عرض عند فتح الموقع: بدون 
 /* مفتاح الصفحة من مسار الرابط (للصفحات المستقلة غير الرئيسية) */
 function pageKeyFromPath(){
   var p = location.pathname.replace(/\/+$/, "") || "/";
+  if (SITE_ROOT !== "/" && p.indexOf(SITE_ROOT.replace(/\/$/, "")) === 0) p = p.slice(SITE_ROOT.length - 1) || "/";
   var map = {"/":"home", "/jeddah-to-makkah":"jeddah-to-makkah",
     "/makkah-to-madinah":"makkah-to-madinah", "/taif-airport-transfer":"taif-airport-transfer",
     "/fleet":"fleet", "/hajj-umrah-transport":"hajj-umrah-transport",
